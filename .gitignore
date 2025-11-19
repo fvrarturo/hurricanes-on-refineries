@@ -1,0 +1,23 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.DS_Store
+*.log
+.env
+.venv
+
+# Large NetCDF files
+data/avg_wind/
+*.nc
+
+# Large parquet files
+artifacts/wind_speed_weekly.parquet
+artifacts/wind_speed_long.parquet

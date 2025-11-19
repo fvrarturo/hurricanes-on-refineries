@@ -1,0 +1,90 @@
+PADD_N,Refinery_Name,Location,Refinery_Region,Tot_Prod,lat,lon,state_hint,Tot_Prod_Pct_Region,Tot_Prod_Pct_Padd
+1,PBF Energy (Paulsboro Refinery),Paulsboro,East Coast (PADD 1),180000,39.8304,-75.2405,OR,20.0,12.949640287769784
+1,PBF Energy (Delaware City Refinery),Delaware City,East Coast (PADD 1),190000,39.5779,-75.5888,AR,21.11111111111111,13.66906474820144
+1,Monroe Energy LLC (Trainer Refinery),Trainer,East Coast (PADD 1),185000,39.8279,-75.4144,IN,20.555555555555554,13.309352517985612
+1,Phillips 66 Company (Linden NJ),Linden,Refining District East Coast Refinery District,258000,40.622,-74.2446,DE,60.705882352941174,18.56115107913669
+1,Citgo Petroleum Corp (Linden NJ),Linden,Refining District East Coast Refinery District,167000,40.622,-74.2446,DE,39.294117647058826,12.014388489208633
+1,United Refining Co (Warren PA),Warren,Appalachian No. 1 Refinery District,65000,41.844,-79.145,AR,100.0,4.676258992805756
+1,Irving Oil Refining Ltd (Saint John NB),Saint John,East Coast (PADD 1),320000,45.2733,-66.0633,IN,35.55555555555556,23.021582733812952
+1,Par Pacific Holdings Inc (Savannah Refinery),Savannah,East Coast (PADD 1),25000,32.0809,-81.0912,VA,2.7777777777777777,1.7985611510791366
+2,BP Products North America Inc (Whiting IN),Whiting,"Indiana, Illinois, Kentucky Refinery District",435000,41.6798,-87.4948,HI,28.228423101881894,18.758085381630014
+2,Marathon Petroleum Co LP (Robinson IL),Robinson,"Indiana, Illinois, Kentucky Refinery District",250000,39.0053,-87.7392,IN,16.223231667748212,10.780508840017248
+2,Marathon Petroleum Co LP (Detroit MI),Detroit,"Indiana, Illinois, Kentucky Refinery District",140000,42.3314,-83.0458,DE,9.085009733939001,6.0370849504096595
+2,Phillips 66 Company (Wood River IL),Roxana,"Indiana, Illinois, Kentucky Refinery District",336000,38.8489,-90.0762,,21.804023361453602,14.489003880983182
+2,Husky Lima Refining Co (Lima OH),Lima,"Indiana, Illinois, Kentucky Refinery District",160000,40.7426,-84.1052,MA,10.382868267358859,6.899525657611038
+2,CountryMark Refining (Mount Vernon IN),Mount Vernon,"Indiana, Illinois, Kentucky Refinery District",30000,37.9332,-87.895,MO,1.9467878001297858,1.29366106080207
+2,Flint Hills Resources LP (Pine Bend MN),Rosemount,"Minnesota, Wisconsin, North and South Dakota Refinery District",339000,44.7394,-93.1258,MO,81.88405797101449,14.61836998706339
+2,Cenovus Energy (Superior WI),Superior,"Minnesota, Wisconsin, North and South Dakota Refinery District",50000,46.7208,-92.1041,OR,12.077294685990339,2.1561017680034498
+2,Magellan Midstream Partners (St Paul MN),St. Paul,"Minnesota, Wisconsin, North and South Dakota Refinery District",25000,44.9537,-93.09,PA,6.038647342995169,1.0780508840017249
+2,CHS Inc (McPherson KS),McPherson,"Oklahoma, Kansas, and Missouri Refining District",100000,38.3708,-97.6642,,27.472527472527474,4.3122035360068995
+2,Marathon Petroleum Co LP (Canton OH),Canton,"Indiana, Illinois, Kentucky Refinery District",97000,34.1368175,-117.6957134,CA,6.2946138870863075,4.182837429926693
+2,Marathon Petroleum Co LP (Findlay OH),Findlay,"Indiana, Illinois, Kentucky Refinery District",93000,39.5979886,-86.0943699,IN,6.035042180402336,4.010349288486417
+2,HollyFrontier Refining & Marketing LLC (Tulsa East OK),Tulsa,"Oklahoma, Kansas, and Missouri Refining District",125000,36.154,-95.9928,,34.34065934065934,5.390254420008624
+2,HollyFrontier Refining & Marketing LLC (El Dorado KS),El Dorado,"Oklahoma, Kansas, and Missouri Refining District",139000,33.2115,-92.6663,OR,38.18681318681318,5.993962915049591
+3,Goodway Refining LLC (Atmore AL),Atmore,Gulf Coast (PADD 3),5000,31.0232,-87.4939,MO,0.8869966294128083,0.04947105547486277
+3,Hunt Refining Co (Tuscaloosa AL),Tuscaloosa,Gulf Coast (PADD 3),52500,33.2098,-87.5692,AL,9.313464608834487,0.5194460824860591
+3,Vertex Refining Alabama LLC (Saraland AL),Saraland,Gulf Coast (PADD 3),91200,30.8207,-88.07,AL,16.17881852048962,0.9023520518614969
+3,Cross Oil Refining & Marketing Inc (Smackover AR),Smackover,Refining District North Louisiana-Arkansas,7700,33.364,-92.7257,MA,5.0425671250818604,0.07618542543128866
+3,Lion Oil Co (El Dorado AR),El Dorado,Refining District North Louisiana-Arkansas,85000,33.2115,-92.6663,OR,55.664702030124424,0.841007943072667
+3,Alon Refining Krotz Springs Inc (Krotz Springs LA),Krotz Springs,Louisiana Gulf Coast Refinery District,83000,30.5369,-91.7582,IN,2.9790746922221025,0.821219520882722
+3,Calcasieu Refining Co (Lake Charles LA),Lake Charles,Louisiana Gulf Coast Refinery District,137000,30.2266,-93.2174,AK,4.917267865475037,1.3555069200112397
+3,Calumet Shreveport Refining LLC (Shreveport LA),Shreveport,Refining District North Louisiana-Arkansas,60000,32.5252,-93.7502,OR,39.29273084479371,0.5936526656983532
+3,Chalmette Refining LLC (Chalmette LA),Chalmette,Louisiana Gulf Coast Refinery District,197000,29.9427,-89.9634,AL,7.0708158357560755,1.949159585709593
+3,Citgo Petroleum Corp (Lake Charles LA),Lake Charles,Louisiana Gulf Coast Refinery District,484000,30.2266,-93.2174,AK,17.371953626933706,4.788798169966716
+3,ExxonMobil Refining & Supply Co (Baton Rouge LA),Baton Rouge,Louisiana Gulf Coast Refinery District,544600,30.4515,-91.1871,,19.547037076917555,5.388387362322053
+3,Marathon Petroleum Co LP (Garyville LA),Garyville,Louisiana Gulf Coast Refinery District,638000,30.0566,-90.499,AR,22.899393417321704,6.312506678592489
+3,Placid Refining Co (Port Allen LA),Port Allen,Louisiana Gulf Coast Refinery District,82500,30.4541,-91.2101,AL,2.961128459136427,0.8162724153352356
+3,Shell Oil Products US (Norco LA),Norco,Louisiana Gulf Coast Refinery District,250000,29.9983,-90.4123,CO,8.973116542837658,2.473552773743138
+3,Valero Refining - Meraux LLC (Meraux LA),Meraux,Louisiana Gulf Coast Refinery District,135000,29.9294,-89.9217,ME,4.8454829331323355,1.3357184978212948
+3,Valero Refining New Orleans LLC (Norco LA),Norco,Louisiana Gulf Coast Refinery District,235000,29.9983,-90.4123,CO,8.434729550267399,2.32513960731855
+3,Chevron USA Inc (Pascagoula MS),Pascagoula,Gulf Coast (PADD 3),375200,30.3646795,-88.5585995,CA,66.56022707113713,3.7123080028337023
+3,Ergon Refining Inc (Vicksburg MS),Vicksburg,Gulf Coast (PADD 3),27300,32.3526,-90.8779,KS,4.843001596593933,0.2701119628927507
+3,Hunt Southland Refining Co (Sandersville MS),Sandersville,Gulf Coast (PADD 3),12500,31.786,-89.0342,DE,2.217491573532021,0.12367763868715692
+3,HF Sinclair Navajo Refining LLC (Artesia NM),Artesia,Refining District New Mexico,124000,32.8423,-104.4033,AR,100.0,1.2268821757765966
+3,Alon USA Energy Inc (Big Spring TX),Big Spring,Texas Inland Refinery District,74000,32.2504,-101.4787,IN,11.29446815265237,0.732171621027969
+3,Citgo Refining & Chemical Inc (Corpus Christi TX),Corpus Christi,Refining District Texas Gulf Coast,175500,27.7635302,-97.4033191,CO,3.0127555434702002,1.7364340471676831
+3,Deer Park Refining LP (Deer Park TX),Deer Park,Refining District Texas Gulf Coast,340000,38.2650698,-80.795082,AR,5.836677406153094,3.364031772290668
+3,Delek Refining LTD (Tyler TX),Tyler,Texas Inland Refinery District,77500,32.3513,-95.3011,,11.828665970683224,0.7668013598603729
+3,Diamond Shamrock Refining Co LP (Sunray TX),Sunray,Texas Inland Refinery District,204000,36.017,-101.8246,,31.13610139379842,2.018419063374401
+3,Diamond Shamrock Refining Co LP (Three Rivers TX),Three Rivers,Refining District Texas Gulf Coast,100000,28.4603,-98.1825,RI,1.716669825339145,0.9894211094972554
+3,ExxonMobil Refining & Supply Co (Baytown TX),Baytown,Refining District Texas Gulf Coast,588000,29.7355047,-94.9774274,,10.094018572994175,5.817796123843862
+3,ExxonMobil Refining & Supply Co (Beaumont TX),Beaumont,Refining District Texas Gulf Coast,637400,38.662384,-90.2221308,MO,10.942053466711712,6.306570151935506
+3,Flint Hills Resources LP (Corpus Christi East TX),Corpus Christi,Refining District Texas Gulf Coast,90000,27.7635302,-97.4033191,CO,1.545002842805231,0.8904789985475299
+3,Flint Hills Resources LP (Corpus Christi West TX),Corpus Christi,Refining District Texas Gulf Coast,275000,27.7635302,-97.4033191,CO,4.7208420196826495,2.720908051117452
+3,Hartree Refining LLC (Channelview TX),Channelview,Refining District Texas Gulf Coast,50000,29.7986,-95.1147,NE,0.8583349126695725,0.4947105547486277
+3,Houston Refining LP (Houston TX),Houston,Refining District Texas Gulf Coast,289000,29.7589382,-95.3676974,,4.96117579523013,2.859427006447068
+3,Kinder Morgan Crude & Condensate (Galena Park TX),Galena Park,Refining District Texas Gulf Coast,121000,29.733,-95.2302,AL,2.0771704886603657,1.197199542491679
+3,Marathon Petroleum Co LP (Galveston Bay TX),Galveston,Refining District Texas Gulf Coast,665000,34.5981005,-86.5838619,AL,11.415854338505316,6.579650378156749
+3,Motiva Enterprises LLC (Port Arthur TX),Port Arthur,Refining District Texas Gulf Coast,659700,29.8716577,-93.9332302,AR,11.32487083776234,6.527211059353394
+3,Pasadena Refining Systems Inc (Pasadena TX),Pasadena,Refining District Texas Gulf Coast,125000,34.1476507,-118.144155,DE,2.1458372816739315,1.236776386871569
+3,Phillips 66 Company (Sweeny TX),Sweeny,Refining District Texas Gulf Coast,293532,29.0386,-95.6986,NY,5.0389752717144995,2.9042675711294836
+3,Premcor Refining Group Inc (Port Arthur TX),Port Arthur,Refining District Texas Gulf Coast,424000,29.8716577,-93.9332302,AR,7.278680059437977,4.195145504268362
+3,TotalEnergies Petrochem & Refg USA (Port Arthur TX),Port Arthur,Refining District Texas Gulf Coast,245000,29.8716577,-93.9332302,AR,4.205841072080906,2.4240817182682757
+3,Valero Refining Co Texas LP (Corpus Christi TX),Corpus Christi,Refining District Texas Gulf Coast,301000,27.7635302,-97.4033191,CO,5.1671761742708275,2.9781575395867383
+3,Valero Refining Co Texas LP (Houston TX),Houston,Refining District Texas Gulf Coast,218700,29.7589382,-95.3676974,,3.7543569080167107,2.1638639664704975
+3,Valero Refining Co Texas LP (Texas City TX),Texas City,Refining District Texas Gulf Coast,227400,29.396013,-94.9175485,,3.9037071828212166,2.2499436029967583
+3,Western Refining Company LP (El Paso TX),El Paso,Texas Inland Refinery District,140000,40.3493621,-80.0519698,PA,21.367912721234212,1.3851895532961576
+3,WRB Refining LP (Borger TX),Borger,Texas Inland Refinery District,159688,44.6955957,-118.2741981,OR,24.372851761631775,1.5799867813339772
+4,HollyFrontier Refining & Marketing LLC (Cheyenne WY),Cheyenne,Rocky Mountains (PADD 4),52000,41.14,-104.8197,NE,11.292073832790445,11.292073832790445
+4,HollyFrontier Refining & Marketing LLC (Wood Cross UT),Wood Cross,Rocky Mountains (PADD 4),60000,40.8716,-111.9383,,13.029315960912053,13.029315960912053
+4,HollyFrontier Refining & Marketing LLC (Casper WY),Casper,Rocky Mountains (PADD 4),25000,42.8666,-106.3131,CA,5.428881650380022,5.428881650380022
+4,Par Pacific Holdings Inc (Billings MT),Billings,Rocky Mountains (PADD 4),65000,45.7833,-108.5007,IL,14.115092290988057,14.115092290988057
+4,Phillips 66 Company (Billings MT),Billings,Rocky Mountains (PADD 4),63000,45.7833,-108.5007,IL,13.680781758957655,13.680781758957655
+4,Sintez Refining Inc (Evans CO),Evans,Rocky Mountains (PADD 4),9500,40.3764,-104.6925,VA,2.0629750271444083,2.0629750271444083
+4,Suncor Energy (Commerce City CO),Commerce City,Rocky Mountains (PADD 4),103000,39.8083,-104.9339,CO,22.36699239956569,22.36699239956569
+4,Tesoro Refining & Marketing Co (Salt Lake City UT),Salt Lake City,Rocky Mountains (PADD 4),63500,40.7608,-111.891,AL,13.789359391965256,13.789359391965256
+4,Wyoming Refining Co (Newcastle WY),Newcastle,Rocky Mountains (PADD 4),19500,43.8544,-104.2046,CA,4.234527687296417,4.234527687296417
+5,Chevron USA Inc (Richmond CA),Richmond,West Coast (PADD 5),245000,37.9358,-122.3478,MO,9.927066450567262,9.927066450567262
+5,Chevron USA Inc (El Segundo CA),El Segundo,West Coast (PADD 5),269000,33.9192,-118.4165,ND,10.899513776337114,10.899513776337114
+5,Phillips 66 Company (Wilmington CA),Wilmington,West Coast (PADD 5),139000,33.7701,-118.1937,IL,5.632090761750405,5.632090761750405
+5,Phillips 66 Company (Ferndale WA),Ferndale,West Coast (PADD 5),105000,48.8465,-122.7024,AL,4.254457050243112,4.254457050243112
+5,Marathon Petroleum Co LP (Los Angeles CA),Los Angeles,West Coast (PADD 5),363000,34.0522,-118.2437,,14.708265802269043,14.708265802269043
+5,Marathon Petroleum Co LP (Martinez CA),Martinez,West Coast (PADD 5),161000,38.0194,-122.1341,AR,6.523500810372772,6.523500810372772
+5,Valero Refining Co California (Benicia CA),Benicia,West Coast (PADD 5),145000,38.0494,-122.1586,IA,5.875202593192869,5.875202593192869
+5,Valero Refining Co California (Wilmington CA),Wilmington,West Coast (PADD 5),135000,33.7701,-118.1937,IL,5.47001620745543,5.47001620745543
+5,PBF Energy (Martinez CA),Martinez,West Coast (PADD 5),157000,38.0194,-122.1341,AR,6.361426256077795,6.361426256077795
+5,PBF Energy (Torrance CA),Torrance,West Coast (PADD 5),149000,33.8358,-118.3406,NC,6.037277147487844,6.037277147487844
+5,Shell Oil Products US (Anacortes WA),Anacortes,West Coast (PADD 5),145000,48.5126,-122.6782,CO,5.875202593192869,5.875202593192869
+5,BP West Coast Products LLC (Cherry Point WA),Blaine,West Coast (PADD 5),242000,48.9937,-122.7471,IN,9.805510534846029,9.805510534846029
+5,Tesoro Refining & Marketing Co (Anacortes WA),Anacortes,West Coast (PADD 5),120000,48.5126,-122.6782,CO,4.862236628849271,4.862236628849271
+5,Par Hawaii Refining LLC (Kapolei HI),Kapolei,West Coast (PADD 5),93000,21.3356,-158.0802,,3.768233387358185,3.768233387358185

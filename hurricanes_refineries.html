@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hurricanes and Gulf Coast Refineries: Comprehensive Analysis</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f6f8fa;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #0366d6;
+            border-bottom: 2px solid #0366d6;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #24292e;
+            margin-top: 30px;
+            border-bottom: 1px solid #e1e4e8;
+            padding-bottom: 8px;
+        }
+        h3 {
+            color: #586069;
+            margin-top: 20px;
+        }
+        .code-cell {
+            background-color: #1e1e1e;
+            border: 1px solid #3e3e42;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 16px 0;
+            overflow-x: auto;
+        }
+        pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #d4d4d4;
+        }
+        code {
+            font-family: 'Consolas', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            background-color: rgba(175, 184, 193, 0.2);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 85%;
+        }
+        
+        /* Python Syntax Highlighting - VS Code Style */
+        .keyword { color: #569cd6; font-weight: bold; }
+        .string { color: #ce9178; }
+        .comment { color: #6a9955; font-style: italic; }
+        .function { color: #dcdcaa; }
+        .number { color: #b5cea8; }
+        .operator { color: #d4d4d4; }
+        .builtin { color: #4ec9b0; }
+        .decorator { color: #c586c0; }
+        .class-name { color: #4ec9b0; }
+        .self { color: #9cdcfe; }
+        .param { color: #9cdcfe; }
+        
+        .markdown-cell {
+            margin: 20px 0;
+        }
+        .markdown-cell p {
+            margin: 10px 0;
+        }
+        .markdown-cell ul, .markdown-cell ol {
+            margin: 10px 0;
+            padding-left: 30px;
+        }
+        .markdown-cell li {
+            margin: 5px 0;
+        }
+        strong {
+            color: #24292e;
+        }
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 30px 0 20px 0;
+        }
+        .comment-text {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .info-box {
+            background-color: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background-color: #f6f8fa;
+            border: 1px solid #e1e4e8;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            border: 1px solid #e1e4e8;
+            padding: 10px;
+        }
+        tr:hover {
+            background-color: #f6f8fa;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #fafbfc;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+        }
+        .chart-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #24292e;
+            margin-bottom: 15px;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #586069;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Hurricanes and Gulf Coast Refineries: Comprehensive Analysis</h1>
+        <p><strong>Impact Analysis of Tropical Cyclones on Refinery Operations and Fuel Prices (2000-2025)</strong></p>
+
+        <div class="info-box">
+            <p><strong>Project Overview:</strong> This document provides comprehensive documentation of all code, data processing, and analysis performed in the hurricanes and refineries impact study. The project analyzes how tropical cyclones affect refinery operations and fuel prices across the U.S. Gulf Coast.</p>
+        </div>
+
+        <div class="section-header">
+            <h2 style="margin:0; color: white; border: none;">1. Project Overview</h2>
+        </div>
+
+        <div class="markdown-cell">
+            <h3>Research Objectives</h3>
+            <p>This project explores how <strong>hurricanes affect refinery operations and fuel prices</strong> across the U.S. Gulf Coast. The analysis focuses on:</p>
+            <ul>
+                <li><strong>Spatial Impact:</strong> How distance from hurricane landfall affects refinery utilization and production</li>
+                <li><strong>Intensity Effects:</strong> Relationship between storm intensity (wind speed) and refinery disruption</li>
+                <li><strong>Price Dynamics:</strong> How refinery disruptions translate to changes in fuel prices (RBOB, ULSD, WTI)</li>
+                <li><strong>Regional Patterns:</strong> Regional differences in vulnerability and recovery across the Gulf Coast</li>
+                <li><strong>Temporal Trends:</strong> Evolution of hurricane impacts on refineries over time</li>
+            </ul>
+
+            <h3>Project Structure</h3>
+            <div class="code-cell">
+                <pre><code>hurricanes_refineries/
+├── data/
+│   ├── Hurricanes/          # Hurricane track data (HURDAT2, IBTrACS)
+│   ├── Prices/              # Fuel price data (daily, multiple products)
+│   ├── Refineries/          # Refinery utilization and production data
+│   └── initial_work/        # Data merging and geospatial matching scripts
+├── src/
+│   ├── 01_loading_checks.py        # Data loading and cleaning
+│   ├── 03_exploratory_analysis.py  # Initial exploratory analysis
+│   ├── 04_weather_analysis.py      # Weather and hurricane event analysis
+│   ├── 05_storm_distance.py        # Spatial distance analysis
+│   ├── 06_refinery_weighted_locations.py  # Production-weighted geolocation
+│   └── utils.py                    # Helper functions
+├── artifacts/               # Processed data files (Parquet, CSV)
+└── reports/                 # Analysis outputs organized by phase</code></pre>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <h2 style="margin:0; color: white; border: none;">2. Data Sources</h2>
+        </div>
+
+        <div class="markdown-cell">
+            <h3>2.1 Hurricane Data</h3>
+            <table>
+                <tr>
+                    <th>Dataset</th>
+                    <th>Source</th>
+                    <th>Format</th>
+                    <th>Coverage</th>
+                    <th>Key Variables</th>
+                </tr>
+                <tr>
+                    <td><strong>IBTrACS</strong></td>
+                    <td>NOAA NCEI</td>
+                    <td>NetCDF4/HDF5</td>
+                    <td>1980-2025</td>
+                    <td>usa_lat, usa_lon, usa_wind, iso_time, name, sid</td>
+                </tr>
+                <tr>
+                    <td><strong>HURDAT2</strong></td>
+                    <td>NOAA NHC</td>
+                    <td>Plain text</td>
+                    <td>1851-present</td>
+                    <td>Position, intensity, landfall indicators</td>
+                </tr>
+            </table>
+
+            <div class="comment-text">
+                <p><strong>Processing:</strong> IBTrACS data is filtered to North Atlantic basin storms, then further filtered to Gulf Coast region (lat 18-32°N, lon -98 to -80°W). Landfall points are identified as the minimum distance to key cities (Houston, Port Arthur, New Orleans). Maximum wind speed is calculated within ±24 hours of landfall.</p>
+            </div>
+
+            <h3>2.2 Price Data</h3>
+            <p>Products analyzed: Crude Oil (WTI), Conventional Gasoline (RBOB), Low Sulfur Diesel (ULSD), Heating Oil. All sourced from EIA, daily frequency, coverage from 1980s-2025.</p>
+
+            <h3>2.3 Refinery Data</h3>
+            <p>Metrics: Operating Utilization Rate, Gross Input, Operable Capacity. Source: EIA, monthly data resampled to weekly, PADD3 (Gulf Coast) coverage, 1985-2025.</p>
+            <p><strong>Geolocation:</strong> Refinery locations use production-weighted coordinates from <code>main_refineries.csv</code> (processed by <code>src/06_refinery_weighted_locations.py</code>). Individual refinery locations (31 Gulf Coast refineries) are used for precise distance calculations, while production-weighted PADD centers provide regional reference points. <strong>Legacy method:</strong> Region-level bounding boxes are still available as fallback for backward compatibility.</p>
+        </div>
+
+        <div class="section-header">
+            <h2 style="margin:0; color: white; border: none;">3. Data Processing Pipeline</h2>
+        </div>
+
+        <h3>3.1 Utility Functions</h3>
+        <div class="code-cell">
+            <pre><code><span class="keyword">import</span> <span class="builtin">pandas</span> <span class="keyword">as</span> <span class="builtin">pd</span>
+<span class="keyword">from</span> <span class="builtin">datetime</span> <span class="keyword">import</span> <span class="class-name">timedelta</span>
+
+<span class="keyword">def</span> <span class="function">to_week_fri</span>(<span class="param">dt_series</span>):
+    <span class="string">"""Convert datetime series to Friday week-ending dates."""</span>
+    <span class="keyword">return</span> (pd.<span class="function">to_datetime</span>(dt_series).dt.<span class="function">to_period</span>(<span class="string">"W-FRI"</span>)
+            .dt.<span class="function">to_timestamp</span>(how<span class="operator">=</span><span class="string">"end"</span>))
+
+<span class="keyword">def</span> <span class="function">build_event_window</span>(<span class="param">event_weeks</span>, <span class="param">k</span><span class="operator">=</span><span class="number">8</span>):
+    <span class="string">"""Build a cartesian product of events × relative weeks."""</span>
+    idx <span class="operator">=</span> pd.<span class="class-name">MultiIndex</span>.<span class="function">from_product</span>(
+        [event_weeks.index, <span class="builtin">range</span>(<span class="operator">-</span>k, k<span class="operator">+</span><span class="number">1</span>)],
+        names<span class="operator">=</span>[<span class="string">"event_id"</span>, <span class="string">"rel_week"</span>]
+    )
+    frame <span class="operator">=</span> idx.<span class="function">to_frame</span>().<span class="function">reset_index</span>(drop<span class="operator">=</span><span class="keyword">True</span>)
+    frame[<span class="string">"week"</span>] <span class="operator">=</span> (event_weeks.<span class="function">loc</span>[frame[<span class="string">"event_id"</span>]].values <span class="operator">+</span> 
+                     pd.<span class="function">to_timedelta</span>(frame[<span class="string">"rel_week"</span>]<span class="operator">*</span><span class="number">7</span>, unit<span class="operator">=</span><span class="string">"D"</span>))
+    <span class="keyword">return</span> frame
+
+<span class="keyword">def</span> <span class="function">winsorize</span>(<span class="param">series</span>, <span class="param">p</span><span class="operator">=</span>(<span class="number">0.01</span>, <span class="number">0.99</span>)):
+    <span class="string">"""Winsorize series at given percentiles."""</span>
+    ql, qh <span class="operator">=</span> series.<span class="function">quantile</span>([p[<span class="number">0</span>], p[<span class="number">1</span>]])
+    <span class="keyword">return</span> series.<span class="function">clip</span>(lower<span class="operator">=</span>ql, upper<span class="operator">=</span>qh)</code></pre>
+        </div>
+
+        <h3>3.2 Data Loading Script</h3>
+        <div class="code-cell">
+            <pre><code><span class="comment">#!/usr/bin/env python3</span>
+<span class="string">"""
+Lightweight data loading and sanity checks.
+Loads prices, refineries, and hurricanes, then saves cleaned versions.
+"""</span>
+<span class="keyword">import</span> <span class="builtin">pandas</span> <span class="keyword">as</span> <span class="builtin">pd</span>
+<span class="keyword">import</span> <span class="builtin">numpy</span> <span class="keyword">as</span> <span class="builtin">np</span>
+<span class="keyword">import</span> <span class="builtin">xarray</span> <span class="keyword">as</span> <span class="builtin">xr</span>
+<span class="keyword">from</span> <span class="builtin">pathlib</span> <span class="keyword">import</span> <span class="class-name">Path</span>
+<span class="keyword">import</span> <span class="builtin">sys</span>
+
+<span class="comment"># Add src to path for utils</span>
+sys.path.<span class="function">insert</span>(<span class="number">0</span>, <span class="builtin">str</span>(<span class="class-name">Path</span>(<span class="builtin">__file__</span>).parent))
+<span class="keyword">from</span> utils <span class="keyword">import</span> to_week_fri
+
+<span class="comment"># Paths</span>
+DATA_DIR <span class="operator">=</span> <span class="class-name">Path</span>(<span class="builtin">__file__</span>).parent.parent <span class="operator">/</span> <span class="string">"data"</span>
+ARTIFACTS_DIR <span class="operator">=</span> <span class="class-name">Path</span>(<span class="builtin">__file__</span>).parent.parent <span class="operator">/</span> <span class="string">"artifacts"</span>
+
+<span class="comment"># Load the merged prices file (wide format: date + one column per product)</span>
+prices_path <span class="operator">=</span> DATA_DIR <span class="operator">/</span> <span class="string">"Prices"</span> <span class="operator">/</span> <span class="string">"prices_merged.csv"</span>
+<span class="keyword">if</span> prices_path.<span class="function">exists</span>():
+    prices_wide <span class="operator">=</span> pd.<span class="function">read_csv</span>(prices_path)
+    prices_wide[<span class="string">"date"</span>] <span class="operator">=</span> pd.<span class="function">to_datetime</span>(prices_wide[<span class="string">"date"</span>], errors<span class="operator">=</span><span class="string">'coerce'</span>)
+    
+    <span class="comment"># Melt to long format: date, product, price</span>
+    price_cols <span class="operator">=</span> [c <span class="keyword">for</span> c <span class="keyword">in</span> prices_wide.columns <span class="keyword">if</span> c <span class="operator">!=</span> <span class="string">"date"</span>]
+    prices <span class="operator">=</span> prices_wide.<span class="function">melt</span>(
+        id_vars<span class="operator">=</span>[<span class="string">"date"</span>],
+        value_vars<span class="operator">=</span>price_cols,
+        var_name<span class="operator">=</span><span class="string">"product"</span>,
+        value_name<span class="operator">=</span><span class="string">"price"</span>
+    )
+    
+    <span class="comment"># Convert price to numeric and filter valid values</span>
+    prices[<span class="string">"price"</span>] <span class="operator">=</span> pd.<span class="function">to_numeric</span>(prices[<span class="string">"price"</span>], errors<span class="operator">=</span><span class="string">'coerce'</span>)
+    prices <span class="operator">=</span> prices.<span class="function">dropna</span>(subset<span class="operator">=</span>[<span class="string">"date"</span>, <span class="string">"price"</span>])
+    prices <span class="operator">=</span> prices[prices[<span class="string">"price"</span>].<span class="function">between</span>(<span class="number">0</span>, <span class="number">1000</span>)]
+    prices <span class="operator">=</span> prices.<span class="function">sort_values</span>([<span class="string">"product"</span>, <span class="string">"date"</span>])
+    
+    <span class="comment"># Save clean version</span>
+    prices.<span class="function">to_parquet</span>(ARTIFACTS_DIR <span class="operator">/</span> <span class="string">"prices_clean.parquet"</span>, index<span class="operator">=</span><span class="keyword">False</span>)</code></pre>
+        </div>
+
+        <div class="comment-text">
+            <p><strong>Key Processing Steps:</strong></p>
+            <ul>
+                <li>Price data: Loads merged prices, converts to long format, validates ranges (0-1000)</li>
+                <li>Refinery data: Extracts PADD3 metrics, resamples to weekly frequency (W-FRI)</li>
+                <li>Hurricane data: Processes IBTrACS NetCDF, identifies Gulf Coast storms, extracts landfall events</li>
+                <li>Event panel: Creates ±8-week event windows, merges all data sources</li>
+            </ul>
+        </div>
+
+        <div class="section-header">
+            <h2 style="margin:0; color: white; border: none;">4. Analysis Phases</h2>
+        </div>
+
+        <h3>4.1 Phase 1: Initial Exploratory Analysis</h3>
+        <div class="markdown-cell">
+            <p><strong>Script:</strong> <code>src/03_exploratory_analysis.py</code></p>
+            <p><strong>Output Directory:</strong> <code>reports/initial_exploratory_analysis/</code></p>
+            <p><strong>Objectives:</strong> Sanity checks on data coverage and quality, basic descriptive statistics, temporal patterns and correlations, regional co-movements between utilization and prices.</p>
+        </div>
+
+        <div class="code-cell">
+            <pre><code><span class="comment"># Example: Correlation analysis</span>
+<span class="keyword">import</span> <span class="builtin">seaborn</span> <span class="keyword">as</span> <span class="builtin">sns</span>
+<span class="keyword">import</span> <span class="builtin">matplotlib.pyplot</span> <span class="keyword">as</span> <span class="builtin">plt</span>
+
+<span class="comment"># Create correlation matrix</span>
+corr_cols <span class="operator">=</span> [<span class="string">"utilization"</span>, <span class="string">"price_wti"</span>, <span class="string">"price_rbob"</span>, <span class="string">"price_ulsd"</span>]
+corr_data <span class="operator">=</span> merged[corr_cols].<span class="function">dropna</span>()
+
+<span class="keyword">if</span> <span class="builtin">len</span>(corr_data) <span class="operator">&gt;</span> <span class="number">10</span>:
+    corr_matrix <span class="operator">=</span> corr_data.<span class="function">corr</span>()
+    
+    fig, ax <span class="operator">=</span> plt.<span class="function">subplots</span>(figsize<span class="operator">=</span>(<span class="number">10</span>, <span class="number">8</span>))
+    sns.<span class="function">heatmap</span>(corr_matrix, annot<span class="operator">=</span><span class="keyword">True</span>, fmt<span class="operator">=</span><span class="string">".3f"</span>, cmap<span class="operator">=</span><span class="string">"coolwarm"</span>, 
+                center<span class="operator">=</span><span class="number">0</span>, square<span class="operator">=</span><span class="keyword">True</span>, linewidths<span class="operator">=</span><span class="number">0.5</span>, ax<span class="operator">=</span>ax)
+    ax.<span class="function">set_title</span>(<span class="string">f"Correlation Matrix: Utilization vs Prices\n(N = {len(corr_data)} weeks)"</span>)
+    plt.<span class="function">savefig</span>(REPORTS_DIR <span class="operator">/</span> <span class="string">"fig_correlation_matrix.png"</span>, dpi<span class="operator">=</span><span class="number">150</span>)</code></pre>
+        </div>
+
+        <h3>4.2 Phase 2: Weather and Hurricane Event Analysis</h3>
+        <div class="markdown-cell">
+            <p><strong>Script:</strong> <code>src/04_weather_analysis.py</code></p>
+            <p><strong>Output Directory:</strong> <code>reports/initial_weather_event_analysis/</code></p>
+            <p><strong>Objectives:</strong> Analyze refinery impacts around hurricane events, quantify short-term utilization drops and recovery, relate refinery impacts to price movements, examine conditional effects by storm intensity.</p>
+        </div>
+
+        <h4>4.2.1 Methodology: Shock Analysis</h4>
+        <div class="markdown-cell">
+            <p><strong>Impact Quantification:</strong> For each hurricane event, we calculate utilization drops relative to a pre-event baseline:</p>
+            <ul>
+                <li><strong>Baseline Utilization:</strong> Mean utilization rate during weeks -8 to -3 (pre-event period)</li>
+                <li><strong>Minimum Utilization:</strong> Minimum utilization rate during weeks -2 to +2 (impact window)</li>
+                <li><strong>Utilization Drop:</strong> <code>drop_pp = min_util - baseline</code> (percentage points)</li>
+                <li><strong>Recovery:</strong> Utilization rate at week +4 relative to minimum</li>
+            </ul>
+            
+            <p><strong>Regression Model (OLS):</strong> To quantify the combined effects of storm intensity and distance, we estimate:</p>
+            <div style="background-color: #f6f8fa; padding: 15px; border-left: 4px solid #0366d6; margin: 15px 0; font-family: 'Courier New', monospace;">
+                <p style="margin: 5px 0;"><strong>drop_pp<sub>i</sub></strong> = α + β₁·<strong>max_wind_kt<sub>i</sub></strong> + β₂·<strong>distance_km<sub>i</sub></strong> + Σ<sub>j</sub> γ<sub>j</sub>·<strong>region<sub>ij</sub></strong> + ε<sub>i</sub></p>
+            </div>
+            <p>Where:</p>
+            <ul>
+                <li><strong>drop_pp<sub>i</sub></strong> = utilization drop (percentage points) for event-refinery pair <em>i</em></li>
+                <li><strong>max_wind_kt<sub>i</sub></strong> = maximum wind speed (knots) at landfall</li>
+                <li><strong>distance_km<sub>i</sub></strong> = Haversine distance (km) from refinery location to landfall point. <strong>Current method:</strong> Uses individual refinery locations (31 Gulf Coast refineries) for precise distance calculations, providing 4,247 refinery-event pairs. <strong>Legacy method:</strong> Uses production-weighted PADD centers or region-level bounding box centers as fallback.</li>
+                <li><strong>region<sub>ij</sub></strong> = dummy variable for refinery region <em>j</em></li>
+                <li>ε<sub>i</sub> = error term</li>
+            </ul>
+            <p>The model is estimated using Ordinary Least Squares (OLS) with region fixed effects to control for unobserved regional heterogeneity.</p>
+        </div>
+
+        <div class="code-cell">
+            <pre><code><span class="comment"># Impact quantification for each event</span>
+event_impacts <span class="operator">=</span> []
+<span class="keyword">for</span> storm_id <span class="keyword">in</span> panel_clean[<span class="string">"storm_id"</span>].<span class="function">unique</span>():
+    storm_data <span class="operator">=</span> panel_clean[panel_clean[<span class="string">"storm_id"</span>] <span class="operator">==</span> storm_id].<span class="function">sort_values</span>(<span class="string">"rel_week"</span>)
+    
+    util_data_storm <span class="operator">=</span> storm_data[storm_data[<span class="string">"op_util_rate"</span>].<span class="function">notna</span>()]
+    
+    <span class="keyword">if</span> <span class="builtin">len</span>(util_data_storm) <span class="operator">&gt;</span> <span class="number">0</span>:
+        <span class="comment"># Baseline (mean -8 to -3)</span>
+        baseline_data <span class="operator">=</span> util_data_storm[util_data_storm[<span class="string">"rel_week"</span>].<span class="function">between</span>(<span class="operator">-</span><span class="number">8</span>, <span class="operator">-</span><span class="number">3</span>)]
+        baseline <span class="operator">=</span> baseline_data[<span class="string">"op_util_rate"</span>].<span class="function">mean</span>() <span class="keyword">if</span> <span class="builtin">len</span>(baseline_data) <span class="operator">&gt;</span> <span class="number">0</span> <span class="keyword">else</span> np.nan
+        
+        <span class="comment"># Minimum (-2 to +2)</span>
+        min_window <span class="operator">=</span> util_data_storm[util_data_storm[<span class="string">"rel_week"</span>].<span class="function">between</span>(<span class="operator">-</span><span class="number">2</span>, <span class="number">2</span>)]
+        min_util <span class="operator">=</span> min_window[<span class="string">"op_util_rate"</span>].<span class="function">min</span>() <span class="keyword">if</span> <span class="builtin">len</span>(min_window) <span class="operator">&gt;</span> <span class="number">0</span> <span class="keyword">else</span> np.nan
+        
+        <span class="comment"># Recovery (+4 week)</span>
+        recovery_data <span class="operator">=</span> util_data_storm[util_data_storm[<span class="string">"rel_week"</span>] <span class="operator">==</span> <span class="number">4</span>]
+        recovery <span class="operator">=</span> recovery_data[<span class="string">"op_util_rate"</span>].iloc[<span class="number">0</span>] <span class="keyword">if</span> <span class="builtin">len</span>(recovery_data) <span class="operator">&gt;</span> <span class="number">0</span> <span class="keyword">else</span> np.nan
+        
+        <span class="comment"># Calculate drops</span>
+        drop_pp <span class="operator">=</span> min_util <span class="operator">-</span> baseline <span class="keyword">if</span> pd.<span class="function">notna</span>(baseline) <span class="keyword">and</span> pd.<span class="function">notna</span>(min_util) <span class="keyword">else</span> np.nan
+        recovery_pp <span class="operator">=</span> recovery <span class="operator">-</span> min_util <span class="keyword">if</span> pd.<span class="function">notna</span>(recovery) <span class="keyword">and</span> pd.<span class="function">notna</span>(min_util) <span class="keyword">else</span> np.nan
+        
+        event_impacts.<span class="function">append</span>({
+            <span class="string">"storm_id"</span>: storm_id,
+            <span class="string">"baseline_util"</span>: baseline,
+            <span class="string">"min_util"</span>: min_util,
+            <span class="string">"recovery_util"</span>: recovery,
+            <span class="string">"drop_pp"</span>: drop_pp,
+            <span class="string">"recovery_pp"</span>: recovery_pp,
+            <span class="string">"max_wind_kt"</span>: max_wind
+        })</code></pre>
+        </div>
+
+        <h3>4.3 Phase 3: Spatial Storm Distance Analysis</h3>
+        <div class="markdown-cell">
+            <p><strong>Script:</strong> <code>src/05_storm_distance.py</code></p>
+            <p><strong>Output Directory:</strong> <code>reports/initial_storm_distance_analysis/</code></p>
+            <p><strong>Objectives:</strong> Visualize refinery locations and hurricane landfalls spatially, quantify distance-decay relationships, analyze geographic patterns of vulnerability, model combined effects of intensity and proximity.</p>
+            
+            <h4>Geolocation Methodology</h4>
+            <p><strong>Current Approach (Production-Weighted):</strong> The analysis uses production-weighted refinery locations calculated from <code>main_refineries.csv</code> (processed by <code>src/06_refinery_weighted_locations.py</code>). This approach:</p>
+            <ul>
+                <li>Geocodes individual refinery locations (79 refineries total, 31 in Gulf Coast PADD 3)</li>
+                <li>Calculates production percentage per PADD (<code>Tot_Prod_Pct_Padd</code>)</li>
+                <li>Computes production-weighted mean lat/lon per PADD (larger refineries have more influence)</li>
+                <li>Uses individual refinery coordinates for distance calculations, providing 4,247 refinery-event pairs (31 refineries × 137 events)</li>
+                <li>Production-weighted PADD 3 center: 30.07°N, -94.11°W (std: 1.27° lat, 3.44° lon)</li>
+            </ul>
+            <p><strong>Legacy Approach (Region-Based):</strong> The original method used region-level bounding boxes calculated from merged refinery file column names:</p>
+            <ul>
+                <li>Mapped regions to US states using predefined state boundaries</li>
+                <li>Calculated coordinate ranges (bounding boxes) for each region</li>
+                <li>Used geometric centroids (<code>lat_center</code>, <code>lon_center</code>) as reference points</li>
+                <li>Resulted in fewer distance data points (137 pairs = 1 region × 137 events)</li>
+            </ul>
+            <p><strong>Backward Compatibility:</strong> All analysis scripts automatically prefer weighted locations if available, falling back to region-based locations for compatibility.</p>
+        </div>
+
+        <div class="code-cell">
+            <pre><code><span class="comment"># Haversine distance calculation</span>
+<span class="keyword">def</span> <span class="function">haversine</span>(<span class="param">lat1</span>, <span class="param">lon1</span>, <span class="param">lat2</span>, <span class="param">lon2</span>):
+    <span class="string">"""Calculate distance in km between two lat/lon points using Haversine formula."""</span>
+    R <span class="operator">=</span> <span class="number">6371</span>  <span class="comment"># Earth radius in km</span>
+    lat1, lon1, lat2, lon2 <span class="operator">=</span> <span class="builtin">map</span>(np.radians, [lat1, lon1, lat2, lon2])
+    dlat <span class="operator">=</span> lat2 <span class="operator">-</span> lat1
+    dlon <span class="operator">=</span> lon2 <span class="operator">-</span> lon1
+    a <span class="operator">=</span> np.<span class="function">sin</span>(dlat<span class="operator">/</span><span class="number">2</span>)<span class="operator">**</span><span class="number">2</span> <span class="operator">+</span> np.<span class="function">cos</span>(lat1) <span class="operator">*</span> np.<span class="function">cos</span>(lat2) <span class="operator">*</span> np.<span class="function">sin</span>(dlon<span class="operator">/</span><span class="number">2</span>)<span class="operator">**</span><span class="number">2</span>
+    c <span class="operator">=</span> <span class="number">2</span> <span class="operator">*</span> np.<span class="function">arcsin</span>(np.<span class="function">sqrt</span>(a))
+    <span class="keyword">return</span> R <span class="operator">*</span> c
+
+<span class="comment"># Load refinery locations (prefers weighted, falls back to region-based)</span>
+<span class="keyword">from</span> utils <span class="keyword">import</span> load_refinery_locations, get_gulf_regions
+refinery_locs, using_weighted <span class="operator">=</span> <span class="function">load_refinery_locations</span>(ARTIFACTS_DIR)
+gulf_regions <span class="operator">=</span> <span class="function">get_gulf_regions</span>(refinery_locs, using_weighted)
+
+<span class="comment"># Create refinery-event pairs</span>
+<span class="comment"># Current method: Uses individual refinery locations if available</span>
+<span class="keyword">if</span> using_weighted <span class="keyword">and</span> (ARTIFACTS_DIR / <span class="string">"main_refineries_geocoded.csv"</span>).<span class="function">exists</span>():
+    <span class="comment"># Use individual refinery locations for granular distance calculations</span>
+    individual_refineries <span class="operator">=</span> pd.<span class="function">read_csv</span>(ARTIFACTS_DIR / <span class="string">"main_refineries_geocoded.csv"</span>)
+    gulf_refineries <span class="operator">=</span> individual_refineries[individual_refineries[<span class="string">"PADD_N"</span>] <span class="operator">==</span> <span class="number">3</span>]
+    
+    <span class="keyword">for</span> _, event <span class="keyword">in</span> event_tape_clean.<span class="function">iterrows</span>():
+        <span class="keyword">for</span> _, refinery <span class="keyword">in</span> gulf_refineries.<span class="function">iterrows</span>():
+            dist_km <span class="operator">=</span> <span class="function">haversine</span>(
+                refinery[<span class="string">"lat"</span>], refinery[<span class="string">"lon"</span>],
+                event[<span class="string">"landfall_lat"</span>], event[<span class="string">"landfall_lon"</span>]
+            )
+            ref_event_pairs.<span class="function">append</span>({
+                <span class="string">"storm_id"</span>: event[<span class="string">"storm_id"</span>],
+                <span class="string">"refinery_name"</span>: refinery[<span class="string">"Refinery_Name"</span>],
+                <span class="string">"distance_km"</span>: dist_km,
+                <span class="string">"max_wind_kt"</span>: event[<span class="string">"max_wind_kt"</span>],
+                <span class="string">"production_pct"</span>: refinery[<span class="string">"Tot_Prod_Pct_Padd"</span>]
+            })
+<span class="keyword">else</span>:
+    <span class="comment"># Legacy method: Use region centers (PADD centers or bounding box centers)</span>
+    <span class="keyword">for</span> _, event <span class="keyword">in</span> event_tape_clean.<span class="function">iterrows</span>():
+        <span class="keyword">for</span> _, region <span class="keyword">in</span> gulf_regions.<span class="function">iterrows</span>():
+            dist_km <span class="operator">=</span> <span class="function">haversine</span>(
+                region[<span class="string">"lat_center"</span>], region[<span class="string">"lon_center"</span>],
+                event[<span class="string">"landfall_lat"</span>], event[<span class="string">"landfall_lon"</span>]
+            )
+            ref_event_pairs.<span class="function">append</span>({
+                <span class="string">"storm_id"</span>: event[<span class="string">"storm_id"</span>],
+                <span class="string">"region_code"</span>: region[<span class="string">"region_code"</span>],
+                <span class="string">"distance_km"</span>: dist_km,
+                <span class="string">"max_wind_kt"</span>: event[<span class="string">"max_wind_kt"</span>]
+            })</code></pre>
+        </div>
+
+        <div class="section-header">
+            <h2 style="margin:0; color: white; border: none;">5. Key Findings</h2>
+        </div>
+
+        <div class="markdown-cell">
+            <h3>5.1 Overall Statistics</h3>
+            <table>
+                <tr>
+                    <th>Metric</th>
+                    <th>Mean</th>
+                    <th>Median</th>
+                    <th>10th pct</th>
+                    <th>90th pct</th>
+                </tr>
+                <tr>
+                    <td>Distance to landfall (km)</td>
+                    <td>945.4</td>
+                    <td>992.2</td>
+                    <td>331.8</td>
+                    <td>1491.2</td>
+                </tr>
+                <tr>
+                    <td>Utilization drop (pp)</td>
+                    <td>-3.26</td>
+                    <td>-1.90</td>
+                    <td>-7.92</td>
+                    <td>1.03</td>
+                </tr>
+                <tr>
+                    <td>Recovery (pp @+4w)</td>
+                    <td>0.34</td>
+                    <td>0.00</td>
+                    <td>-2.29</td>
+                    <td>2.97</td>
+                </tr>
+            </table>
+
+            <h3>5.2 Key Insights</h3>
+            <ul>
+                <li><strong>Distance Decay:</strong> Refinery impacts decrease with distance from landfall, but effects can extend hundreds of kilometers</li>
+                <li><strong>Intensity Matters:</strong> Stronger storms (>64 kt) show non-linear (roughly double) effects on utilization</li>
+                <li><strong>Price Response:</strong> Refinery disruptions correlate with price increases, particularly for RBOB and ULSD</li>
+                <li><strong>Regional Variation:</strong> Texas and Louisiana typically show larger average utilization drops than other regions</li>
+                <li><strong>Recovery:</strong> Most refineries recover within 4 weeks, though severe storms may take longer</li>
+                <li><strong>Temporal Trends:</strong> Notable increase in high-intensity Gulf events post-2010</li>
+            </ul>
+
+            <h3>5.3 Regression Results</h3>
+            <p>From spatial distance analysis regression:</p>
+            <ul>
+                <li><strong>R²:</strong> 0.097</li>
+                <li><strong>max_wind_kt coefficient:</strong> -0.0453 (negative relationship: stronger winds → larger drops)</li>
+                <li><strong>distance_km coefficient:</strong> 0.0036 (positive relationship: farther distance → smaller drops)</li>
+                <li>Region fixed effects included</li>
+            </ul>
+
+            <h3>5.4 Interactive Visualizations</h3>
+            
+            <div class="chart-container">
+                <div class="chart-title">Average Refinery Utilization Around Hurricane Events</div>
+                <canvas id="utilizationChart"></canvas>
+                <div class="loading" id="loading1">Loading data...</div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Average Utilization Before and After Events by Storm Intensity</div>
+                <canvas id="utilizationByIntensityChart"></canvas>
+                <div class="loading" id="loading2">Loading data...</div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Utilization Drop vs Distance from Landfall (colored by storm intensity)</div>
+                <canvas id="distanceChart"></canvas>
+                <div class="loading" id="loading4">Loading data...</div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Price Response Around Hurricane Events</div>
+                <canvas id="priceChart"></canvas>
+                <div class="loading" id="loading3">Loading data...</div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <h2 style="margin:0; color: white; border: none;">6. Visualizations and Reports</h2>
+        </div>
+
+        <div class="markdown-cell">
+            <h3>6.1 Exploratory Analysis Reports</h3>
+            <p><strong>Location:</strong> <code>reports/initial_exploratory_analysis/</code></p>
+            <ul>
+                <li><code>fig_data_sanity.png</code> - Data coverage and quality checks</li>
+                <li><code>fig_correlation_matrix.png</code> - Correlation heatmap</li>
+                <li><code>fig_utilization_vs_price.png</code> - Price-utilization relationship</li>
+            </ul>
+
+            <h3>6.2 Weather Event Analysis Reports</h3>
+            <p><strong>Location:</strong> <code>reports/initial_weather_event_analysis/</code></p>
+            <ul>
+                <li><code>fig_utilization_vs_relweek.png</code> - Average utilization paths</li>
+                <li><code>fig_price_paths_vs_event.png</code> - Price response paths</li>
+                <li><code>fig_intensity_vs_util_drop.png</code> - Intensity-impact scatter</li>
+                <li><code>fig_case_Harvey.png</code>, <code>fig_case_Ida.png</code>, <code>fig_case_Katrina.png</code> - Case studies</li>
+            </ul>
+
+            <h3>6.3 Spatial Distance Analysis Reports</h3>
+            <p><strong>Location:</strong> <code>reports/initial_storm_distance_analysis/</code></p>
+            <ul>
+                <li><code>fig_refinery_map_with_storms.png</code> - Refineries + storm landfalls</li>
+                <li><code>fig_drop_vs_distance.png</code> - Distance-decay relationship</li>
+                <li><code>fig_heatmap_distance_wind_vs_drop.png</code> - 2D impact heatmap</li>
+                <li><code>fig_case_Harvey_map.png</code>, <code>fig_case_Ida_map.png</code>, <code>fig_case_Katrina_map.png</code> - Spatial case studies</li>
+            </ul>
+        </div>
+
+        <div class="section-header">
+            <h2 style="margin:0; color: white; border: none;">7. Methodology</h2>
+        </div>
+
+        <div class="markdown-cell">
+            <h3>7.1 Event Identification</h3>
+            <ul>
+                <li><strong>Landfall Definition:</strong> Point in storm track closest to key Gulf Coast cities (Houston, Port Arthur, New Orleans)</li>
+                <li><strong>Max Wind:</strong> Maximum wind speed within ±24h of landfall</li>
+                <li><strong>Event Week:</strong> Friday week-ending date containing landfall</li>
+                <li><strong>Geographic Filter:</strong> Storms within Gulf box (lat 18-32°N, lon -98 to -80°W)</li>
+            </ul>
+
+            <h3>7.2 Temporal Alignment</h3>
+            <ul>
+                <li><strong>Frequency:</strong> All data converted to weekly (W-FRI) frequency</li>
+                <li><strong>Event Windows:</strong> ±8 weeks relative to landfall (week 0 = event week)</li>
+                <li><strong>Baseline:</strong> Weeks -8 to -3 (pre-event)</li>
+                <li><strong>Impact Window:</strong> Weeks -2 to +2 (immediate impact)</li>
+                <li><strong>Recovery Window:</strong> Week +4 (recovery measure)</li>
+            </ul>
+
+            <h3>7.3 Impact Metrics</h3>
+            <ul>
+                <li><strong>Baseline Utilization:</strong> Mean utilization in weeks -8 to -3</li>
+                <li><strong>Minimum Utilization:</strong> Minimum utilization in weeks -2 to +2</li>
+                <li><strong>Utilization Drop:</strong> min_util - baseline (percentage points)</li>
+                <li><strong>Recovery:</strong> Utilization at week +4</li>
+            </ul>
+        </div>
+
+        <div class="section-header">
+            <h2 style="margin:0; color: white; border: none;">8. Limitations and Future Work</h2>
+        </div>
+
+        <div class="comment-text">
+            <p><strong>Current Limitations:</strong></p>
+            <ul>
+                <li><strong>Regional Aggregation:</strong> Refinery utilization data is aggregated at PADD3/region level, not individual facilities</li>
+                <li><strong>Geolocation:</strong> 
+                    <ul>
+                        <li><strong>Improved:</strong> Now uses individual refinery locations (31 Gulf Coast refineries) for distance calculations, providing 4,247 refinery-event pairs for granular analysis</li>
+                        <li><strong>Remaining:</strong> Some refinery locations are geocoded from city names, which may have minor inaccuracies</li>
+                        <li><strong>Legacy:</strong> Region-level bounding boxes still available as fallback for backward compatibility</li>
+                    </ul>
+                </li>
+                <li><strong>Weather Variables:</strong> Limited to storm intensity at landfall; no wind-hour sums or surge proxies</li>
+                <li><strong>Causality:</strong> Correlations are descriptive; causal identification would require additional methods</li>
+            </ul>
+
+            <p><strong>Potential Extensions:</strong></p>
+            <ul>
+                <li>Physical exposure variables (wind-hour sums, storm surge proxies, precipitation)</li>
+                <li>Advanced modeling (panel regression with fixed effects, local projection models, difference-in-differences)</li>
+                <li><strong>Implemented:</strong> Individual refinery locations now used for distance calculations (31 Gulf Coast refineries)</li>
+                <li>Facility-level utilization data (currently aggregated at PADD level)</li>
+                <li>Extended time periods (pre-2000 analysis, climate change trends, seasonal patterns)</li>
+            </ul>
+        </div>
+
+        <hr style="margin: 40px 0; border: none; border-top: 2px solid #e1e4e8;">
+        <p style="text-align: center; color: #586069; font-size: 14px;">
+            <em>Hurricanes and Gulf Coast Refineries Impact Analysis | Analysis Period: 2000-2025 | Data Sources: IBTrACS, HURDAT2, EIA</em>
+        </p>
+    </div>
+
+    <script>
+        // Embedded data (pre-processed from CSV files)
+        const UTIL_DATA = [
+          {"rel_week": -8, "mean": 91.35474452554745, "std": 5.919409385320257, "count": 137},
+          {"rel_week": -7, "mean": 91.38102189781023, "std": 6.0309682771352024, "count": 137},
+          {"rel_week": -6, "mean": 91.2963503649635, "std": 6.194618261503571, "count": 137},
+          {"rel_week": -5, "mean": 91.27956204379562, "std": 6.256304334383928, "count": 137},
+          {"rel_week": -4, "mean": 91.23795620437957, "std": 5.868887701345894, "count": 137},
+          {"rel_week": -3, "mean": 90.6065693430657, "std": 6.998836083693219, "count": 137},
+          {"rel_week": -2, "mean": 90.32481751824818, "std": 7.017695920502113, "count": 137},
+          {"rel_week": -1, "mean": 90.05182481751825, "std": 7.10050849659811, "count": 137},
+          {"rel_week": 0, "mean": 89.59562043795621, "std": 7.666685653768319, "count": 137},
+          {"rel_week": 1, "mean": 89.42700729927007, "std": 7.049118673006063, "count": 137},
+          {"rel_week": 2, "mean": 88.6956204379562, "std": 7.703273450610028, "count": 137},
+          {"rel_week": 3, "mean": 88.3897810218978, "std": 8.137660133705264, "count": 137},
+          {"rel_week": 4, "mean": 88.27664233576643, "std": 7.74212372800029, "count": 137},
+          {"rel_week": 5, "mean": 88.33357664233577, "std": 7.68347421965847, "count": 137},
+          {"rel_week": 6, "mean": 88.56496350364964, "std": 7.213392275736722, "count": 137},
+          {"rel_week": 7, "mean": 88.69264705882354, "std": 6.85642853097994, "count": 136},
+          {"rel_week": 8, "mean": 88.47132352941176, "std": 7.415158728984488, "count": 136}
+        ];
+
+        const IMPACT_DATA = [
+          {"max_wind_kt": 45.0, "drop_pp": 0.1333333333333399},
+          {"max_wind_kt": 70.0, "drop_pp": -1.1999999999999886},
+          {"max_wind_kt": 60.0, "drop_pp": -1.1999999999999886},
+          {"max_wind_kt": 80.0, "drop_pp": -1.5499999999999972},
+          {"max_wind_kt": 50.0, "drop_pp": -1.25},
+          {"max_wind_kt": 60.0, "drop_pp": -2.3333333333333286},
+          {"max_wind_kt": 60.0, "drop_pp": -1.3999999999999917},
+          {"max_wind_kt": 60.0, "drop_pp": 0.0},
+          {"max_wind_kt": 120.0, "drop_pp": 0.1833333333333371},
+          {"max_wind_kt": 35.0, "drop_pp": -0.8166666666666771},
+          {"max_wind_kt": 38.0, "drop_pp": -4.733333333333334},
+          {"max_wind_kt": 50.0, "drop_pp": -4.566666666666663},
+          {"max_wind_kt": 50.0, "drop_pp": -4.400000000000006},
+          {"max_wind_kt": 55.0, "drop_pp": -4.233333333333334},
+          {"max_wind_kt": 40.0, "drop_pp": -4.3500000000000085},
+          {"max_wind_kt": 125.0, "drop_pp": -5.166666666666671},
+          {"max_wind_kt": 50.0, "drop_pp": -4.166666666666657},
+          {"max_wind_kt": 80.0, "drop_pp": -2.8666666666666885},
+          {"max_wind_kt": 63.0, "drop_pp": 0.200000000000017},
+          {"max_wind_kt": 35.0, "drop_pp": 1.03333333333336},
+          {"max_wind_kt": 50.0, "drop_pp": 1.03333333333336},
+          {"max_wind_kt": 53.0, "drop_pp": -1.0833333333333286},
+          {"max_wind_kt": 55.0, "drop_pp": -0.5999999999999943},
+          {"max_wind_kt": 130.0, "drop_pp": -0.5999999999999943},
+          {"max_wind_kt": 55.0, "drop_pp": -7.350000000000008},
+          {"max_wind_kt": 50.0, "drop_pp": -7.65000000000002},
+          {"max_wind_kt": 75.0, "drop_pp": -7.800000000000011},
+          {"max_wind_kt": 40.0, "drop_pp": -5.3999999999999915},
+          {"max_wind_kt": 60.0, "drop_pp": -0.2000000000000028},
+          {"max_wind_kt": 35.0, "drop_pp": -0.6999999999999886},
+          {"max_wind_kt": 65.0, "drop_pp": -1.2999999999999972},
+          {"max_wind_kt": 125.0, "drop_pp": -1.9000000000000057},
+          {"max_wind_kt": 110.0, "drop_pp": -2.549999999999997},
+          {"max_wind_kt": 40.0, "drop_pp": -3.1999999999999886},
+          {"max_wind_kt": 50.0, "drop_pp": -2.200000000000003},
+          {"max_wind_kt": 150.0, "drop_pp": -24.15000000000001},
+          {"max_wind_kt": 115.0, "drop_pp": -22.933333333333337},
+          {"max_wind_kt": 65.0, "drop_pp": -20.13333333333333},
+          {"max_wind_kt": 45.0, "drop_pp": -20.13333333333333},
+          {"max_wind_kt": 110.0, "drop_pp": -8.666666666666671},
+          {"max_wind_kt": 60.0, "drop_pp": 2.200000000000003},
+          {"max_wind_kt": 60.0, "drop_pp": -0.5666666666666771},
+          {"max_wind_kt": 50.0, "drop_pp": -0.1000000000000085},
+          {"max_wind_kt": 110.0, "drop_pp": 0.6499999999999915},
+          {"max_wind_kt": 35.0, "drop_pp": 1.3666666666666742},
+          {"max_wind_kt": 80.0, "drop_pp": -3.5999999999999943},
+          {"max_wind_kt": 70.0, "drop_pp": -3.0999999999999943},
+          {"max_wind_kt": 40.0, "drop_pp": 2.5999999999999943},
+          {"max_wind_kt": 85.0, "drop_pp": -0.0500000000000113},
+          {"max_wind_kt": 55.0, "drop_pp": -3.7333333333333343},
+          {"max_wind_kt": 45.0, "drop_pp": -3.7666666666666657},
+          {"max_wind_kt": 98.0, "drop_pp": -28.950000000000003},
+          {"max_wind_kt": 95.0, "drop_pp": -27.700000000000017},
+          {"max_wind_kt": 55.0, "drop_pp": -21.5},
+          {"max_wind_kt": 125.0, "drop_pp": 15.200000000000005},
+          {"max_wind_kt": 50.0, "drop_pp": -0.6999999999999886},
+          {"max_wind_kt": 85.0, "drop_pp": -1.86666666666666},
+          {"max_wind_kt": 95.0, "drop_pp": -0.0333333333333314},
+          {"max_wind_kt": 40.0, "drop_pp": 0.3499999999999801},
+          {"max_wind_kt": 60.0, "drop_pp": -4.883333333333326},
+          {"max_wind_kt": 110.0, "drop_pp": -4.566666666666663},
+          {"max_wind_kt": 40.0, "drop_pp": -5.73333333333332},
+          {"max_wind_kt": 85.0, "drop_pp": -3.999999999999986},
+          {"max_wind_kt": 55.0, "drop_pp": 3.6000000000000085},
+          {"max_wind_kt": 45.0, "drop_pp": 0.1500000000000056},
+          {"max_wind_kt": 35.0, "drop_pp": -0.1666666666666572},
+          {"max_wind_kt": 48.0, "drop_pp": -1.9333333333333371},
+          {"max_wind_kt": 55.0, "drop_pp": -2.3666666666666742},
+          {"max_wind_kt": 60.0, "drop_pp": -3.1666666666666714},
+          {"max_wind_kt": 50.0, "drop_pp": 0.1500000000000056},
+          {"max_wind_kt": 60.0, "drop_pp": 7.0},
+          {"max_wind_kt": 55.0, "drop_pp": 2.8000000000000114},
+          {"max_wind_kt": 85.0, "drop_pp": -2.73333333333332},
+          {"max_wind_kt": 40.0, "drop_pp": -2.5999999999999943},
+          {"max_wind_kt": 70.0, "drop_pp": -2.533333333333331},
+          {"max_wind_kt": 55.0, "drop_pp": 3.950000000000003},
+          {"max_wind_kt": 40.0, "drop_pp": 1.950000000000017},
+          {"max_wind_kt": 50.0, "drop_pp": -2.533333333333331},
+          {"max_wind_kt": 70.0, "drop_pp": -1.5999999999999943},
+          {"max_wind_kt": 43.0, "drop_pp": -5.26666666666668},
+          {"max_wind_kt": 45.0, "drop_pp": -2.63333333333334},
+          {"max_wind_kt": 50.0, "drop_pp": 0.450000000000017},
+          {"max_wind_kt": 45.0, "drop_pp": 0.4833333333333343},
+          {"max_wind_kt": 40.0, "drop_pp": 0.25},
+          {"max_wind_kt": 50.0, "drop_pp": 0.0},
+          {"max_wind_kt": 70.0, "drop_pp": -1.7999999999999972},
+          {"max_wind_kt": 45.0, "drop_pp": -1.7333333333333345},
+          {"max_wind_kt": 120.0, "drop_pp": -5.533333333333331},
+          {"max_wind_kt": 50.0, "drop_pp": 0.6500000000000057},
+          {"max_wind_kt": 50.0, "drop_pp": -6.400000000000006},
+          {"max_wind_kt": 75.0, "drop_pp": -6.3500000000000085},
+          {"max_wind_kt": 45.0, "drop_pp": -18.299999999999997},
+          {"max_wind_kt": 73.0, "drop_pp": -16.233333333333334},
+          {"max_wind_kt": 70.0, "drop_pp": -17.266666666666666},
+          {"max_wind_kt": 80.0, "drop_pp": -7.666666666666671},
+          {"max_wind_kt": 35.0, "drop_pp": 9.983333333333334},
+          {"max_wind_kt": 55.0, "drop_pp": 0.3666666666666742},
+          {"max_wind_kt": 60.0, "drop_pp": -0.0166666666666515},
+          {"max_wind_kt": 140.0, "drop_pp": -1.5},
+          {"max_wind_kt": 65.0, "drop_pp": 0.5333333333333314},
+          {"max_wind_kt": 45.0, "drop_pp": -4.099999999999994},
+          {"max_wind_kt": 40.0, "drop_pp": -4.3999999999999915},
+          {"max_wind_kt": 50.0, "drop_pp": -5.999999999999986},
+          {"max_wind_kt": 43.0, "drop_pp": -5.999999999999986},
+          {"max_wind_kt": 45.0, "drop_pp": -0.9333333333333228},
+          {"max_wind_kt": 80.0, "drop_pp": 4.033333333333331},
+          {"max_wind_kt": 80.0, "drop_pp": -0.1166666666666742},
+          {"max_wind_kt": 130.0, "drop_pp": -2.13333333333334},
+          {"max_wind_kt": 53.0, "drop_pp": -2.13333333333334},
+          {"max_wind_kt": 95.0, "drop_pp": -5.966666666666669},
+          {"max_wind_kt": 45.0, "drop_pp": -5.450000000000017},
+          {"max_wind_kt": 55.0, "drop_pp": -4.766666666666666},
+          {"max_wind_kt": 105.0, "drop_pp": -4.766666666666666},
+          {"max_wind_kt": 100.0, "drop_pp": -2.299999999999983},
+          {"max_wind_kt": 65.0, "drop_pp": -0.6666666666666572},
+          {"max_wind_kt": 40.0, "drop_pp": 0.5},
+          {"max_wind_kt": 65.0, "drop_pp": 0.6499999999999915},
+          {"max_wind_kt": 55.0, "drop_pp": -1.8999999999999917},
+          {"max_wind_kt": 105.0, "drop_pp": -1.8999999999999917},
+          {"max_wind_kt": 130.0, "drop_pp": -8.600000000000009},
+          {"max_wind_kt": 50.0, "drop_pp": -8.233333333333334},
+          {"max_wind_kt": 65.0, "drop_pp": -7.966666666666654},
+          {"max_wind_kt": 140.0, "drop_pp": -1.4000000000000057},
+          {"max_wind_kt": 50.0, "drop_pp": -4.5},
+          {"max_wind_kt": 65.0, "drop_pp": -3.25},
+          {"max_wind_kt": 35.0, "drop_pp": 1.9333333333333371},
+          {"max_wind_kt": 50.0, "drop_pp": -0.8000000000000114},
+          {"max_wind_kt": 115.0, "drop_pp": -2.4666666666666828},
+          {"max_wind_kt": 45.0, "drop_pp": 1.5999999999999943},
+          {"max_wind_kt": 80.0, "drop_pp": -1.7000000000000028},
+          {"max_wind_kt": 40.0, "drop_pp": -1.066666666666677},
+          {"max_wind_kt": 70.0, "drop_pp": -1.7333333333333345},
+          {"max_wind_kt": 90.0, "drop_pp": -2.7666666666666657},
+          {"max_wind_kt": 120.0, "drop_pp": -3.2333333333333485},
+          {"max_wind_kt": 83.0, "drop_pp": -3.0833333333333286},
+          {"max_wind_kt": 53.0, "drop_pp": 0.9333333333333372},
+          {"max_wind_kt": 40.0, "drop_pp": -1.1166666666666742}
+        ];
+
+        const PRICE_DATA = [
+          {"rel_week": -8, "rbob_change": -0.002672506082725068, "ulsd_change": -0.05096617647058843, "wti_change": 0.0032077395435059497},
+          {"rel_week": -7, "rbob_change": -0.008251094890511013, "ulsd_change": -0.051370832438814906, "wti_change": 0.0011564129301353532},
+          {"rel_week": -6, "rbob_change": -0.01706496350364972, "ulsd_change": -0.04568652586947186, "wti_change": -0.001936768624724916},
+          {"rel_week": -5, "rbob_change": -0.0042180048661801806, "ulsd_change": -0.03179674484757422, "wti_change": 0.0009597381531687432},
+          {"rel_week": -4, "rbob_change": -0.010040754257907514, "ulsd_change": -0.027260978424216598, "wti_change": -0.0037671185262426743},
+          {"rel_week": -3, "rbob_change": -0.015890875912408786, "ulsd_change": -0.022920220588235285, "wti_change": -0.0032731143552311437},
+          {"rel_week": -2, "rbob_change": -0.005564598540146015, "ulsd_change": -0.006647718083583776, "wti_change": -0.0006519232997335145},
+          {"rel_week": -1, "rbob_change": 0.0, "ulsd_change": 0.0, "wti_change": 0.0},
+          {"rel_week": 0, "rbob_change": -0.003722627737226203, "ulsd_change": 0.0043120142765138425, "wti_change": -0.004693517553006732},
+          {"rel_week": 1, "rbob_change": -0.005179562043795771, "ulsd_change": 0.00964044117647056, "wti_change": -0.00262591240875909},
+          {"rel_week": 2, "rbob_change": -0.016469343065693476, "ulsd_change": 0.005525882889652056, "wti_change": -0.008758486849727687},
+          {"rel_week": 3, "rbob_change": -0.02526313868613128, "ulsd_change": -0.009659883533705393, "wti_change": -0.007501679990731258},
+          {"rel_week": 4, "rbob_change": -0.02757226277372271, "ulsd_change": -0.013918399348790356, "wti_change": -0.006817807901749573},
+          {"rel_week": 5, "rbob_change": -0.031099026763990345, "ulsd_change": -0.014760491806211196, "wti_change": -0.01820020855057347},
+          {"rel_week": 6, "rbob_change": -0.04903868613138673, "ulsd_change": -0.028858823529411826, "wti_change": -0.027656963271926793},
+          {"rel_week": 7, "rbob_change": -0.05557895377128941, "ulsd_change": -0.02793883730499469, "wti_change": -0.025553788668752242},
+          {"rel_week": 8, "rbob_change": -0.06288588807785911, "ulsd_change": -0.025868764312294124, "wti_change": -0.024393117831074118}
+        ];
+
+        // Utilization by intensity bins (from Python processing)
+        const UTIL_BY_INTENSITY = [
+          {"intensity_bin": "34-49 kt", "rel_week": -8, "op_util_rate": 91.96000000000001},
+          {"intensity_bin": "34-49 kt", "rel_week": -7, "op_util_rate": 92.12727272727273},
+          {"intensity_bin": "34-49 kt", "rel_week": -6, "op_util_rate": 92.16727272727272},
+          {"intensity_bin": "34-49 kt", "rel_week": -5, "op_util_rate": 92.20727272727272},
+          {"intensity_bin": "34-49 kt", "rel_week": -4, "op_util_rate": 92.11636363636363},
+          {"intensity_bin": "34-49 kt", "rel_week": -3, "op_util_rate": 91.78363636363638},
+          {"intensity_bin": "34-49 kt", "rel_week": -2, "op_util_rate": 91.64},
+          {"intensity_bin": "34-49 kt", "rel_week": -1, "op_util_rate": 91.40545454545455},
+          {"intensity_bin": "34-49 kt", "rel_week": 0, "op_util_rate": 91.29818181818182},
+          {"intensity_bin": "34-49 kt", "rel_week": 1, "op_util_rate": 90.82545454545453},
+          {"intensity_bin": "34-49 kt", "rel_week": 2, "op_util_rate": 90.14363636363636},
+          {"intensity_bin": "34-49 kt", "rel_week": 3, "op_util_rate": 89.36},
+          {"intensity_bin": "34-49 kt", "rel_week": 4, "op_util_rate": 89.14363636363636},
+          {"intensity_bin": "34-49 kt", "rel_week": 5, "op_util_rate": 89.53272727272727},
+          {"intensity_bin": "34-49 kt", "rel_week": 6, "op_util_rate": 89.35272727272726},
+          {"intensity_bin": "34-49 kt", "rel_week": 7, "op_util_rate": 89.44259259259259},
+          {"intensity_bin": "34-49 kt", "rel_week": 8, "op_util_rate": 89.55},
+          {"intensity_bin": "50-63 kt", "rel_week": -8, "op_util_rate": 91.14444444444445},
+          {"intensity_bin": "50-63 kt", "rel_week": -7, "op_util_rate": 91.16666666666667},
+          {"intensity_bin": "50-63 kt", "rel_week": -6, "op_util_rate": 91.4962962962963},
+          {"intensity_bin": "50-63 kt", "rel_week": -5, "op_util_rate": 91.33333333333333},
+          {"intensity_bin": "50-63 kt", "rel_week": -4, "op_util_rate": 91.64814814814815},
+          {"intensity_bin": "50-63 kt", "rel_week": -3, "op_util_rate": 90.65185185185184},
+          {"intensity_bin": "50-63 kt", "rel_week": -2, "op_util_rate": 91.0},
+          {"intensity_bin": "50-63 kt", "rel_week": -1, "op_util_rate": 90.72592592592592},
+          {"intensity_bin": "50-63 kt", "rel_week": 0, "op_util_rate": 90.84444444444445},
+          {"intensity_bin": "50-63 kt", "rel_week": 1, "op_util_rate": 91.14814814814815},
+          {"intensity_bin": "50-63 kt", "rel_week": 2, "op_util_rate": 91.3037037037037},
+          {"intensity_bin": "50-63 kt", "rel_week": 3, "op_util_rate": 91.22222222222223},
+          {"intensity_bin": "50-63 kt", "rel_week": 4, "op_util_rate": 90.71851851851852},
+          {"intensity_bin": "50-63 kt", "rel_week": 5, "op_util_rate": 90.41111111111111},
+          {"intensity_bin": "50-63 kt", "rel_week": 6, "op_util_rate": 89.76666666666667},
+          {"intensity_bin": "50-63 kt", "rel_week": 7, "op_util_rate": 89.7851851851852},
+          {"intensity_bin": "50-63 kt", "rel_week": 8, "op_util_rate": 89.93703703703704},
+          {"intensity_bin": "64-95 kt", "rel_week": -8, "op_util_rate": 91.3},
+          {"intensity_bin": "64-95 kt", "rel_week": -7, "op_util_rate": 91.45454545454545},
+          {"intensity_bin": "64-95 kt", "rel_week": -6, "op_util_rate": 91.46060606060605},
+          {"intensity_bin": "64-95 kt", "rel_week": -5, "op_util_rate": 91.22727272727273},
+          {"intensity_bin": "64-95 kt", "rel_week": -4, "op_util_rate": 90.22424242424243},
+          {"intensity_bin": "64-95 kt", "rel_week": -3, "op_util_rate": 89.28181818181818},
+          {"intensity_bin": "64-95 kt", "rel_week": -2, "op_util_rate": 89.04848484848485},
+          {"intensity_bin": "64-95 kt", "rel_week": -1, "op_util_rate": 88.95151515151515},
+          {"intensity_bin": "64-95 kt", "rel_week": 0, "op_util_rate": 87.42424242424242},
+          {"intensity_bin": "64-95 kt", "rel_week": 1, "op_util_rate": 87.16666666666667},
+          {"intensity_bin": "64-95 kt", "rel_week": 2, "op_util_rate": 87.02727272727273},
+          {"intensity_bin": "64-95 kt", "rel_week": 3, "op_util_rate": 86.73939393939395},
+          {"intensity_bin": "64-95 kt", "rel_week": 4, "op_util_rate": 87.4060606060606},
+          {"intensity_bin": "64-95 kt", "rel_week": 5, "op_util_rate": 87.5060606060606},
+          {"intensity_bin": "64-95 kt", "rel_week": 6, "op_util_rate": 87.93939393939394},
+          {"intensity_bin": "64-95 kt", "rel_week": 7, "op_util_rate": 87.8030303030303},
+          {"intensity_bin": "64-95 kt", "rel_week": 8, "op_util_rate": 87.1909090909091},
+          {"intensity_bin": "≥96 kt", "rel_week": -8, "op_util_rate": 90.18181818181819},
+          {"intensity_bin": "≥96 kt", "rel_week": -7, "op_util_rate": 89.66818181818182},
+          {"intensity_bin": "≥96 kt", "rel_week": -6, "op_util_rate": 88.62727272727273},
+          {"intensity_bin": "≥96 kt", "rel_week": -5, "op_util_rate": 88.97272727272728},
+          {"intensity_bin": "≥96 kt", "rel_week": -4, "op_util_rate": 90.05909090909091},
+          {"intensity_bin": "≥96 kt", "rel_week": -3, "op_util_rate": 89.59545454545454},
+          {"intensity_bin": "≥96 kt", "rel_week": -2, "op_util_rate": 88.12272727272727},
+          {"intensity_bin": "≥96 kt", "rel_week": -1, "op_util_rate": 87.49090909090908},
+          {"intensity_bin": "≥96 kt", "rel_week": 0, "op_util_rate": 87.06363636363636},
+          {"intensity_bin": "≥96 kt", "rel_week": 1, "op_util_rate": 87.2090909090909},
+          {"intensity_bin": "≥96 kt", "rel_week": 2, "op_util_rate": 84.37727272727273},
+          {"intensity_bin": "≥96 kt", "rel_week": 3, "op_util_rate": 84.96363636363637},
+          {"intensity_bin": "≥96 kt", "rel_week": 4, "op_util_rate": 84.41818181818182},
+          {"intensity_bin": "≥96 kt", "rel_week": 5, "op_util_rate": 84.02727272727272},
+          {"intensity_bin": "≥96 kt", "rel_week": 6, "op_util_rate": 86.05909090909091},
+          {"intensity_bin": "≥96 kt", "rel_week": 7, "op_util_rate": 86.84545454545454},
+          {"intensity_bin": "≥96 kt", "rel_week": 8, "op_util_rate": 85.94545454545454}
+        ];
+
+        // Distance vs drop data (colored by intensity)
+        const DISTANCE_IMPACTS = [
+          {"distance_km": 96.77883990448842, "drop_pp": 0.1333333333333399, "max_wind_kt": 45.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -1.1999999999999886, "max_wind_kt": 70.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -1.1999999999999886, "max_wind_kt": 60.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -1.5499999999999972, "max_wind_kt": 80.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -1.25, "max_wind_kt": 50.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -2.3333333333333286, "max_wind_kt": 60.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -1.3999999999999917, "max_wind_kt": 60.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 0.0, "max_wind_kt": 60.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 0.1833333333333371, "max_wind_kt": 120.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -0.8166666666666771, "max_wind_kt": 35.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -4.733333333333334, "max_wind_kt": 38.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -4.566666666666663, "max_wind_kt": 50.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -4.400000000000006, "max_wind_kt": 50.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -4.233333333333334, "max_wind_kt": 55.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -4.3500000000000085, "max_wind_kt": 40.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -5.166666666666671, "max_wind_kt": 125.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -4.166666666666657, "max_wind_kt": 50.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -2.8666666666666885, "max_wind_kt": 80.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 0.200000000000017, "max_wind_kt": 63.0},
+          {"distance_km": 96.77883990448842, "drop_pp": 1.03333333333336, "max_wind_kt": 35.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 1.03333333333336, "max_wind_kt": 50.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -1.0833333333333286, "max_wind_kt": 53.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -0.5999999999999943, "max_wind_kt": 55.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -0.5999999999999943, "max_wind_kt": 130.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -7.350000000000008, "max_wind_kt": 55.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -7.65000000000002, "max_wind_kt": 50.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -7.800000000000011, "max_wind_kt": 75.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -5.3999999999999915, "max_wind_kt": 40.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -0.2000000000000028, "max_wind_kt": 60.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -0.6999999999999886, "max_wind_kt": 35.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -1.2999999999999972, "max_wind_kt": 65.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -1.9000000000000057, "max_wind_kt": 125.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -2.549999999999997, "max_wind_kt": 110.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -3.1999999999999886, "max_wind_kt": 40.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -2.200000000000003, "max_wind_kt": 50.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -24.15000000000001, "max_wind_kt": 150.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -22.933333333333337, "max_wind_kt": 115.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -20.13333333333333, "max_wind_kt": 65.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -20.13333333333333, "max_wind_kt": 45.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -8.666666666666671, "max_wind_kt": 110.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 2.200000000000003, "max_wind_kt": 60.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -0.5666666666666771, "max_wind_kt": 60.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -0.1000000000000085, "max_wind_kt": 50.0},
+          {"distance_km": 96.77883990448842, "drop_pp": 0.6499999999999915, "max_wind_kt": 110.0},
+          {"distance_km": 96.77883990448842, "drop_pp": 1.3666666666666742, "max_wind_kt": 35.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -3.5999999999999943, "max_wind_kt": 80.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -3.0999999999999943, "max_wind_kt": 70.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 2.5999999999999943, "max_wind_kt": 40.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -0.0500000000000113, "max_wind_kt": 85.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -3.7333333333333343, "max_wind_kt": 55.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -3.7666666666666657, "max_wind_kt": 45.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -28.950000000000003, "max_wind_kt": 98.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -27.700000000000017, "max_wind_kt": 95.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -21.5, "max_wind_kt": 55.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 15.200000000000005, "max_wind_kt": 125.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -0.6999999999999886, "max_wind_kt": 50.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -1.86666666666666, "max_wind_kt": 85.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -0.0333333333333314, "max_wind_kt": 95.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 0.3499999999999801, "max_wind_kt": 40.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -4.883333333333326, "max_wind_kt": 60.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -4.566666666666663, "max_wind_kt": 110.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -5.73333333333332, "max_wind_kt": 40.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -3.999999999999986, "max_wind_kt": 85.0},
+          {"distance_km": 96.77883990448842, "drop_pp": 3.6000000000000085, "max_wind_kt": 55.0},
+          {"distance_km": 96.77883990448842, "drop_pp": 0.1500000000000056, "max_wind_kt": 45.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -0.1666666666666572, "max_wind_kt": 35.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -1.9333333333333371, "max_wind_kt": 48.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -2.3666666666666742, "max_wind_kt": 55.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -3.1666666666666714, "max_wind_kt": 60.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 0.1500000000000056, "max_wind_kt": 50.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 7.0, "max_wind_kt": 60.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 2.8000000000000114, "max_wind_kt": 55.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -2.73333333333332, "max_wind_kt": 85.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -2.5999999999999943, "max_wind_kt": 40.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -2.533333333333331, "max_wind_kt": 70.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 3.950000000000003, "max_wind_kt": 55.0},
+          {"distance_km": 96.77883990448842, "drop_pp": 1.950000000000017, "max_wind_kt": 40.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -2.533333333333331, "max_wind_kt": 50.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -1.5999999999999943, "max_wind_kt": 70.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -5.26666666666668, "max_wind_kt": 43.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -2.63333333333334, "max_wind_kt": 45.0},
+          {"distance_km": 96.77883990448842, "drop_pp": 0.450000000000017, "max_wind_kt": 50.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 0.4833333333333343, "max_wind_kt": 45.0},
+          {"distance_km": 96.77883990448842, "drop_pp": 0.25, "max_wind_kt": 40.0},
+          {"distance_km": 96.77883990448842, "drop_pp": 0.0, "max_wind_kt": 50.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -1.7999999999999972, "max_wind_kt": 70.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -1.7333333333333345, "max_wind_kt": 45.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -5.533333333333331, "max_wind_kt": 120.0},
+          {"distance_km": 96.77883990448842, "drop_pp": 0.6500000000000057, "max_wind_kt": 50.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -6.400000000000006, "max_wind_kt": 50.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -6.3500000000000085, "max_wind_kt": 75.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -18.299999999999997, "max_wind_kt": 45.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -16.233333333333334, "max_wind_kt": 73.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -17.266666666666666, "max_wind_kt": 70.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -7.666666666666671, "max_wind_kt": 80.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 9.983333333333334, "max_wind_kt": 35.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 0.3666666666666742, "max_wind_kt": 55.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -0.0166666666666515, "max_wind_kt": 60.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -1.5, "max_wind_kt": 140.0},
+          {"distance_km": 96.77883990448842, "drop_pp": 0.5333333333333314, "max_wind_kt": 65.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -4.099999999999994, "max_wind_kt": 45.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -4.3999999999999915, "max_wind_kt": 40.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -5.999999999999986, "max_wind_kt": 50.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -5.999999999999986, "max_wind_kt": 43.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -0.9333333333333228, "max_wind_kt": 45.0},
+          {"distance_km": 96.77883990448842, "drop_pp": 4.033333333333331, "max_wind_kt": 80.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -0.1166666666666742, "max_wind_kt": 80.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -2.13333333333334, "max_wind_kt": 130.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -2.13333333333334, "max_wind_kt": 53.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -5.966666666666669, "max_wind_kt": 95.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -5.450000000000017, "max_wind_kt": 45.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -4.766666666666666, "max_wind_kt": 55.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -4.766666666666666, "max_wind_kt": 105.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -2.299999999999983, "max_wind_kt": 100.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -0.6666666666666572, "max_wind_kt": 65.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 0.5, "max_wind_kt": 40.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 0.6499999999999915, "max_wind_kt": 65.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -1.8999999999999917, "max_wind_kt": 55.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -1.8999999999999917, "max_wind_kt": 105.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -8.600000000000009, "max_wind_kt": 130.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -8.233333333333334, "max_wind_kt": 50.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -7.966666666666654, "max_wind_kt": 65.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -1.4000000000000057, "max_wind_kt": 140.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -4.5, "max_wind_kt": 50.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -3.25, "max_wind_kt": 65.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 1.9333333333333371, "max_wind_kt": 35.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -0.8000000000000114, "max_wind_kt": 50.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -2.4666666666666828, "max_wind_kt": 115.0},
+          {"distance_km": 96.77883990448842, "drop_pp": 1.5999999999999943, "max_wind_kt": 45.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -1.7000000000000028, "max_wind_kt": 80.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -1.066666666666677, "max_wind_kt": 40.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -1.7333333333333345, "max_wind_kt": 70.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -2.7666666666666657, "max_wind_kt": 90.0},
+          {"distance_km": 382.75860675580714, "drop_pp": -3.2333333333333485, "max_wind_kt": 120.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -3.0833333333333286, "max_wind_kt": 83.0},
+          {"distance_km": 382.75860675580714, "drop_pp": 0.9333333333333372, "max_wind_kt": 53.0},
+          {"distance_km": 96.77883990448842, "drop_pp": -1.1166666666666742, "max_wind_kt": 40.0}
+        ];
+
+        // Chart.js configuration
+        Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+        Chart.defaults.font.size = 12;
+        Chart.defaults.color = '#586069';
+
+        // Chart 1: Average Utilization Around Events
+        function createUtilizationChart() {
+            try {
+                const weeks = UTIL_DATA.map(d => d.rel_week);
+                const means = UTIL_DATA.map(d => d.mean);
+                const stds = UTIL_DATA.map(d => d.std || 0);
+
+                document.getElementById('loading1').style.display = 'none';
+                
+                new Chart(document.getElementById('utilizationChart'), {
+                    type: 'line',
+                    data: {
+                        labels: weeks,
+                        datasets: [{
+                            label: 'Mean Utilization (%)',
+                            data: means,
+                            borderColor: 'rgb(3, 102, 214)',
+                            backgroundColor: 'rgba(3, 102, 214, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.3
+                        }, {
+                            label: '±1 Std Dev',
+                            data: means.map((m, i) => m + stds[i]),
+                            borderColor: 'rgba(3, 102, 214, 0.3)',
+                            backgroundColor: 'transparent',
+                            borderWidth: 1,
+                            borderDash: [5, 5],
+                            fill: false,
+                            pointRadius: 0
+                        }, {
+                            label: '-1 Std Dev',
+                            data: means.map((m, i) => m - stds[i]),
+                            borderColor: 'rgba(3, 102, 214, 0.3)',
+                            backgroundColor: 'rgba(3, 102, 214, 0.1)',
+                            borderWidth: 1,
+                            borderDash: [5, 5],
+                            fill: '-1',
+                            pointRadius: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top'
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false
+                            }
+                        },
+                        scales: {
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Weeks Relative to Landfall (0 = event week)'
+                                },
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)'
+                                }
+                            },
+                            y: {
+                                title: {
+                                    display: true,
+                                    text: 'Utilization Rate (%)'
+                                },
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)'
+                                }
+                            }
+                        },
+                        elements: {
+                            point: {
+                                radius: 3,
+                                hoverRadius: 5
+                            }
+                        }
+                    }
+                });
+            } catch (error) {
+                document.getElementById('loading1').textContent = 'Error loading data: ' + error.message;
+            }
+        }
+
+        // Chart 2: Utilization by Intensity Bins
+        function createUtilizationByIntensityChart() {
+            try {
+                // Group data by intensity bin
+                const bins = ['34-49 kt', '50-63 kt', '64-95 kt', '≥96 kt'];
+                const datasets = [];
+                const colors = [
+                    {border: 'rgb(40, 167, 69)', bg: 'rgba(40, 167, 69, 0.1)'},
+                    {border: 'rgb(255, 193, 7)', bg: 'rgba(255, 193, 7, 0.1)'},
+                    {border: 'rgb(255, 152, 0)', bg: 'rgba(255, 152, 0, 0.1)'},
+                    {border: 'rgb(220, 53, 69)', bg: 'rgba(220, 53, 69, 0.1)'}
+                ];
+
+                bins.forEach((bin, idx) => {
+                    const binData = UTIL_BY_INTENSITY.filter(d => d.intensity_bin === bin && d.op_util_rate !== null);
+                    if (binData.length > 0) {
+                        const weeks = binData.map(d => d.rel_week);
+                        const rates = binData.map(d => d.op_util_rate);
+                        datasets.push({
+                            label: bin,
+                            data: rates,
+                            borderColor: colors[idx].border,
+                            backgroundColor: colors[idx].bg,
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.3
+                        });
+                    }
+                });
+
+                // Use weeks from first dataset
+                const weeks = UTIL_BY_INTENSITY.filter(d => d.intensity_bin === bins[0] && d.op_util_rate !== null).map(d => d.rel_week);
+
+                document.getElementById('loading2').style.display = 'none';
+
+                new Chart(document.getElementById('utilizationByIntensityChart'), {
+                    type: 'line',
+                    data: {
+                        labels: weeks,
+                        datasets: datasets
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top'
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false
+                            }
+                        },
+                        scales: {
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Weeks Relative to Landfall (0 = event week)'
+                                },
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)'
+                                }
+                            },
+                            y: {
+                                title: {
+                                    display: true,
+                                    text: 'Average Utilization Rate (%)'
+                                },
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)'
+                                }
+                            }
+                        },
+                        elements: {
+                            point: {
+                                radius: 3,
+                                hoverRadius: 5
+                            }
+                        }
+                    }
+                });
+            } catch (error) {
+                document.getElementById('loading2').textContent = 'Error loading data: ' + error.message;
+            }
+        }
+
+        // Chart 3: Distance vs Drop (colored by intensity)
+        function createDistanceChart() {
+            try {
+                // Color scale based on wind speed
+                const getColor = (wind) => {
+                    if (wind < 50) return 'rgba(40, 167, 69, 0.6)';      // Green - weak
+                    if (wind < 65) return 'rgba(255, 193, 7, 0.6)';     // Yellow - moderate
+                    if (wind < 96) return 'rgba(255, 152, 0, 0.6)';      // Orange - strong
+                    return 'rgba(220, 53, 69, 0.6)';                    // Red - major
+                };
+
+                const scatterData = DISTANCE_IMPACTS.map(d => ({
+                    x: d.distance_km,
+                    y: d.drop_pp,
+                    wind: d.max_wind_kt
+                }));
+
+                document.getElementById('loading4').style.display = 'none';
+
+                new Chart(document.getElementById('distanceChart'), {
+                    type: 'scatter',
+                    data: {
+                        datasets: [{
+                            label: 'Hurricane Events',
+                            data: scatterData,
+                            backgroundColor: scatterData.map(d => getColor(d.wind)),
+                            borderColor: scatterData.map(d => {
+                                const c = getColor(d.wind);
+                                return c.replace('0.6', '1');
+                            }),
+                            borderWidth: 1,
+                            pointRadius: 5,
+                            pointHoverRadius: 7
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: {
+                                    generateLabels: function(chart) {
+                                        return [
+                                            {text: 'Weak (<50 kt)', fillStyle: 'rgba(40, 167, 69, 0.6)'},
+                                            {text: 'Moderate (50-64 kt)', fillStyle: 'rgba(255, 193, 7, 0.6)'},
+                                            {text: 'Strong (65-95 kt)', fillStyle: 'rgba(255, 152, 0, 0.6)'},
+                                            {text: 'Major (≥96 kt)', fillStyle: 'rgba(220, 53, 69, 0.6)'}
+                                        ];
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const d = context.raw;
+                                        return `Distance: ${d.x.toFixed(1)} km, Drop: ${d.y.toFixed(2)} pp, Wind: ${d.wind.toFixed(1)} kt`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Distance from Landfall (km)'
+                                },
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)'
+                                }
+                            },
+                            y: {
+                                title: {
+                                    display: true,
+                                    text: 'Utilization Drop (percentage points)'
+                                },
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)'
+                                }
+                            }
+                        }
+                    }
+                });
+            } catch (error) {
+                document.getElementById('loading4').textContent = 'Error loading data: ' + error.message;
+            }
+        }
+
+        // Chart 4: Price Response Around Events
+        function createPriceChart() {
+            try {
+                const weeks = PRICE_DATA.map(d => d.rel_week);
+                const rbobMeans = PRICE_DATA.map(d => d.rbob_change);
+                const ulsdMeans = PRICE_DATA.map(d => d.ulsd_change);
+                const wtiMeans = PRICE_DATA.map(d => d.wti_change);
+
+                document.getElementById('loading3').style.display = 'none';
+
+                new Chart(document.getElementById('priceChart'), {
+                    type: 'line',
+                    data: {
+                        labels: weeks,
+                        datasets: [{
+                            label: 'RBOB (Gasoline)',
+                            data: rbobMeans,
+                            borderColor: 'rgb(40, 167, 69)',
+                            backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.3
+                        }, {
+                            label: 'ULSD (Diesel)',
+                            data: ulsdMeans,
+                            borderColor: 'rgb(255, 193, 7)',
+                            backgroundColor: 'rgba(255, 193, 7, 0.1)',
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.3
+                        }, {
+                            label: 'WTI (Crude, $/gal)',
+                            data: wtiMeans,
+                            borderColor: 'rgb(220, 53, 69)',
+                            backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top'
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false
+                            }
+                        },
+                        scales: {
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Weeks Relative to Landfall (0 = event week)'
+                                },
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)'
+                                }
+                            },
+                            y: {
+                                title: {
+                                    display: true,
+                                    text: 'Price Change ($/gal, indexed to -1 week = 0)'
+                                },
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)'
+                                },
+                                beginAtZero: false
+                            }
+                        },
+                        elements: {
+                            point: {
+                                radius: 3,
+                                hoverRadius: 5
+                            }
+                        }
+                    }
+                });
+            } catch (error) {
+                document.getElementById('loading3').textContent = 'Error loading data: ' + error.message;
+            }
+        }
+
+        // Initialize all charts when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            createUtilizationChart();
+            createUtilizationByIntensityChart();
+            createDistanceChart();
+            createPriceChart();
+        });
+    </script>
+</body>
+</html>

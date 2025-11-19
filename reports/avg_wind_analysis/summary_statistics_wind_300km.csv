@@ -1,0 +1,16 @@
+region,Count,Mean,Std,Min,Max,Median
+East Coast (PADD 1),1201,6.728,1.92,2.344,12.96,6.577
+Refining District East Coast Refinery District,1201,5.776,1.632,1.954,11.965,5.655
+Texas Inland Refinery District,1201,5.164,1.185,2.176,8.437,5.153
+Louisiana Gulf Coast Refinery District,1201,5.015,1.573,1.431,10.905,5.037
+Appalachian No. 1 Refinery District,1201,4.994,1.519,1.472,9.527,4.89
+"Minnesota, Wisconsin, North and South Dakota Refinery District",1201,4.941,1.188,1.746,9.265,4.953
+ALL,1201,4.916,1.044,2.605,7.339,4.986
+"Oklahoma, Kansas, and Missouri Refining District",1201,4.813,1.284,1.487,8.78,4.721
+"Indiana, Illinois, Kentucky Refinery District",1201,4.758,1.374,1.937,8.697,4.746
+West Coast (PADD 5),1201,4.711,1.212,1.832,10.613,4.668
+Rocky Mountains (PADD 4),1201,4.633,1.652,1.472,10.212,4.514
+Gulf Coast (PADD 3),1201,4.572,1.528,1.298,8.647,4.604
+Refining District New Mexico,1201,4.407,0.99,1.963,7.78,4.369
+Refining District Texas Gulf Coast,1201,4.393,1.228,1.414,8.335,4.419
+Refining District North Louisiana-Arkansas,1201,3.924,1.146,1.264,7.402,3.86
