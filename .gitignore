@@ -21,3 +21,4 @@ data/avg_wind/
 # Large parquet files
 artifacts/wind_speed_weekly.parquet
 artifacts/wind_speed_long.parquet
+*.swp
